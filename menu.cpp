@@ -121,7 +121,7 @@ void show_game_over() {
     center(LINES / 2 + 2, "[ Press any key ]");
     refresh();
     getch();
-}.
+}
 void ask_name(Player& player) {
     clear();
     center(10, "What is your name, hero?");
