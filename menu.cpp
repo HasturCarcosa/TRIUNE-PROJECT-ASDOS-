@@ -1,16 +1,9 @@
 #include <ncurses.h>
-#include <cstdio>
+#include "menu.h"
+#include "ui.h"
 #include <string>
 #include <vector>
 using namespace std;
-
-void center(int y, const string& text) {
-    mvprintw(y, (COLS - (int)text.size()) / 2, "%s", text.c_str());
-}
-
-bool is_enter(int ch) {
-    return ch == 10 || ch == 13 || ch == KEY_ENTER;
-}
 
 bool title_screen() {
     int selected = 0;
@@ -23,9 +16,9 @@ bool title_screen() {
         center(6, "    /     \\    ");
         center(7, "(M)---------(T)");
 
-        attron(A_BOLD);
+        attron(A_BOLD | COLOR_PAIR(2));     
         center(10, "TRIUNE");
-        attroff(A_BOLD);
+        attroff(A_BOLD | COLOR_PAIR(2));
 
         center(14, selected == 0 ? "> PLAY <" : "  PLAY  ");
         center(16, selected == 1 ? "> QUIT <" : "  QUIT  ");
@@ -94,27 +87,59 @@ void show_lore() {
     }
 }
 
-void start_game() {
+void show_ending() {
+    clear();
+    refresh();
+    narrate("THE GENERAL FALLS", {
+        "The general turns to ash and the fortress goes quiet.",
+        "The people of Emberfall are safe... for now.",
+        "",
+        "From the dark, a voice whispers:",
+        "\"One has fallen. I am almost here.\"   - Morvash"
+    });
+
+    clear();
+    center(LINES / 2 - 1, "TRIUNE");
+    center(LINES / 2 + 1, "To be continued...");
+    center(LINES / 2 + 3, "[ Press any key ]");
+    refresh();
+    getch();
 }
 
-int main() {
-    initscr();
-    cbreak();
-    noecho();
-    keypad(stdscr, TRUE);
+
+void show_game_over() {
+    clear();
+    refresh();
+    narrate("GAME OVER", {
+        "You fall to your knees and the fire in your hands goes out.",
+        "",
+        "But the legend says the cycle always begins again..."
+    });
+
+    clear();
+    center(LINES / 2, "GAME OVER");
+    center(LINES / 2 + 2, "[ Press any key ]");
+    refresh();
+    getch();
+}.
+void ask_name(Player& player) {
+    clear();
+    center(10, "What is your name, hero?");
+    move(12, (COLS - 16) / 2);              
+    curs_set(1);                            
+    echo();                                 
+
+    char input[16];
+    getnstr(input, 15);                     
+
+    noecho();                               
     curs_set(0);
 
-    if (LINES < 24 || COLS < 64) {
-        endwin();
-        printf("Terminal too small. Please enlarge it to at least 64 x 24.\n");
-        return 1;
-    }
+    if (input[0] != '\0') player.name = input;   
 
-    if (title_screen()) {
-        show_lore();
-        start_game();
-    }
-
-    endwin();
-    return 0;
+    int y, x;
+    getyx(stdscr, y, x);                    
+    center(y + 2, "Welcome, " + player.name + ".");
+    refresh();
+    napms(1500);
 }
