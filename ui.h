@@ -19,3 +19,6 @@ void draw_hp(int row, const std::string& name, int hp, int max_hp);
 
 // A box with typed text. It appears over the screen and closes after ENTER.
 void narrate(const std::string& title, const std::vector<std::string>& lines);
+
+// Draws a line of '-' across the whole row.
+void draw_line(int row);
