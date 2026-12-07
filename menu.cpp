@@ -87,15 +87,13 @@ void show_lore() {
     }
 }
 
+
 void show_ending() {
     clear();
     refresh();
     narrate("THE GENERAL FALLS", {
         "The general turns to ash and the fortress goes quiet.",
-        "The people of Emberfall are safe... for now.",
-        "",
-        "From the dark, a voice whispers:",
-        "\"One has fallen. I am almost here.\"   - Morvash"
+        "The people of Emberfall are safe... for now."
     });
 
     clear();
@@ -104,6 +102,7 @@ void show_ending() {
     center(LINES / 2 + 3, "[ Press any key ]");
     refresh();
     getch();
+    show_credits();
 }
 
 
@@ -122,6 +121,8 @@ void show_game_over() {
     refresh();
     getch();
 }
+
+
 void ask_name(Player& player) {
     clear();
     center(10, "What is your name, hero?");
@@ -142,4 +143,16 @@ void ask_name(Player& player) {
     center(y + 2, "Welcome, " + player.name + ".");
     refresh();
     napms(1500);
+}
+
+void show_credits() {
+    clear();
+    center(LINES / 2 - 3, "CREDITS");
+    center(LINES / 2 - 1, "Made by:");
+    center(LINES / 2, "NAME 1");
+    center(LINES / 2 + 1, "NAME 2");
+    center(LINES / 2 + 2, "NAME 3");
+    center(LINES / 2 + 4, "[ Press any key ]");
+    refresh();
+    getch();
 }
