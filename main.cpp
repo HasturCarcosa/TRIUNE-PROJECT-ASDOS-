@@ -30,10 +30,13 @@ int main() {
         show_town(player);                      
 
         
-        clear();
-        center(LINES / 2, "To be continued...");
-        refresh();
-        getch();
+       bool alive = show_pass(player);         
+        if (alive) {
+            alive = show_fortress(player);      
+        }
+
+        if (alive) show_ending();
+        else       show_game_over();
     }
 
     endwin();
