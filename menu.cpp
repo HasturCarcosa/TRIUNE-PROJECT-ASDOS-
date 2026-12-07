@@ -149,9 +149,9 @@ void show_credits() {
     clear();
     center(LINES / 2 - 3, "CREDITS");
     center(LINES / 2 - 1, "Made by:");
-    center(LINES / 2, "NAME 1");
-    center(LINES / 2 + 1, "NAME 2");
-    center(LINES / 2 + 2, "NAME 3");
+    center(LINES / 2, "Fardhan");
+    center(LINES / 2 + 1, "Alvin");
+    center(LINES / 2 + 2, "Syifa");
     center(LINES / 2 + 4, "[ Press any key ]");
     refresh();
     getch();
